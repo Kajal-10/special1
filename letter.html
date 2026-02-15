@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Ammuji ❤️</title>
+<style>
+/* Background Gradient Animation */
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI',sans-serif;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1,#ff9a9e);
+    background-size:400% 400%;
+    animation:romanticBG 14s ease infinite;
+}
+@keyframes romanticBG{
+0%{background-position:0% 50%;}
+25%{background-position:100% 50%;}
+50%{background-position:100% 100%;}
+75%{background-position:0% 100%;}
+100%{background-position:0% 50%;}
+}
+
+/* Floating Hearts */
+.bg-heart{
+    position:fixed;
+    bottom:-40px;
+    font-size:18px;
+    opacity:.8;
+    pointer-events:none;
+    animation:floatUp linear forwards;
+    filter:drop-shadow(0 0 8px rgba(255,77,109,.7));
+}
+@keyframes floatUp{
+0%{transform:translateY(0) scale(.6) rotate(0);opacity:0;}
+10%{opacity:1;}
+100%{transform:translateY(-110vh) scale(1.5) rotate(360deg);opacity:0;}
+}
+
+/* Envelope */
+.envelope{
+    width:340px;
+    height:230px;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    position:relative;
+    cursor:pointer;
+    border-radius:14px;
+    box-shadow:0 25px 60px rgba(0,0,0,.35);
+    transition:.8s;
+}
+.envelope:before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    border-left:170px solid transparent;
+    border-right:170px solid transparent;
+    border-top:120px solid #ff4d6d;
+    transform-origin:top;
+    transition:.8s;
+    z-index:3;
+}
+
+/* Letter */
+.letter{
+    position:absolute;
+    width:300px;
+    height:460px;
+    background:white;
+    left:20px;
+    top:-200px;
+    border-radius:14px;
+    padding:25px;
+    box-shadow:0 20px 45px rgba(0,0,0,.25);
+    transform:translateY(200px);
+    transition:.9s;
+    overflow:hidden;
+}
+.envelope.open:before{ transform:rotateX(180deg); }
+.envelope.open .letter{ transform:translateY(-300px); }
+
+/* Text Scroll */
+.text{
+    height:340px;
+    overflow:hidden;
+    text-align:center;
+}
+.text p{
+    line-height:1.9;
+    color:#444;
+    font-size:15px;
+    animation:scrollText 36s linear forwards;
+}
+@keyframes scrollText{
+from{transform:translateY(100%);}
+to{transform:translateY(-120%);}
+}
+
+/* Button */
+.btn{
+    margin-top:12px;
+    padding:12px 22px;
+    border:none;
+    background:linear-gradient(45deg,#ff4d6d,#ff8fab);
+    color:white;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:15px;
+    box-shadow:0 0 20px rgba(255,77,109,.8);
+    transition:.3s;
+}
+.btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 35px rgba(255,77,109,1);
+}
+
+/* Final Image */
+.final{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.85);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    pointer-events:none;
+    transition:1s;
+}
+.final img{
+    width:270px;
+    border-radius:25px;
+    box-shadow:0 0 80px #ff4d6d;
+    animation:zoom 1.4s;
+}
+.final.show{opacity:1;pointer-events:auto;}
+@keyframes zoom{
+from{transform:scale(.3);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+/* Tap to Love Button */
+#loveBtn{
+position:fixed;
+bottom:25px;
+left:50%;
+transform:translateX(-50%);
+background:linear-gradient(45deg,#ff4d6d,#ff8fab,#c77dff);
+color:white;
+padding:12px 26px;
+border-radius:30px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 25px rgba(255,105,180,.8);
+animation:pulse 2s infinite;
+z-index:999;
+}
+@keyframes pulse{
+0%{transform:translateX(-50%) scale(1);}
+50%{transform:translateX(-50%) scale(1.08);}
+100%{transform:translateX(-50%) scale(1);}
+}
+</style>
+</head>
+
+<body>
+<!-- Music -->
+<audio id="bgMusic" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+
+<button id="musicBtn" onclick="playMusic()">Tap to Play 💖</button>
+
+<script>
+function playMusic(){
+   const music = document.getElementById("bgMusic");
+   music.volume = 0.4;
+   music.play();
+   document.getElementById("musicBtn").style.display = "none";
+}
+</script>
+<div id="loveBtn">💖 Tap to Love</div>
+
+<!-- Envelope & Letter -->
+<div class="envelope" onclick="openLetter(this)">
+    <div class="letter">
+        <div class="text">
+<p>
+<b style="color:#ff4d6d;font-size:19px;">For My Ammuji ❤️</b><br><br>
+From strangers to my favorite person... <br><br>
+You slowly became my habit, my comfort, my smile without reason. <br><br>
+With you, silence feels peaceful, and even ordinary days feel special. <br><br>
+No matter what happens, my heart still chooses you — everyday. <br><br>
+Happy One Year ❤️
+</p>
+        </div>
+        <div style="text-align:center;">
+            <button class="btn" onclick="showFinal(event)">Open My Heart ❤️</button>
+        </div>
+    </div>
+</div>
+
+<!-- Final Image -->
+<div class="final" id="final">
+    <img src="ammuji.jpg">
+</div>
+
+<script>
+// Envelope Open
+function openLetter(el){
+    el.classList.add("open");
+}
+
+// Show Final Image
+function showFinal(e){
+    e.stopPropagation();
+    document.getElementById("final").classList.add("show");
+}
+
+// Floating Hearts Background
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="bg-heart";
+    const hearts=["💗","💖","💘","💝","❤️"];
+    heart.innerHTML=hearts[Math.floor(Math.random()*hearts.length)];
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(6+Math.random()*6)+"s";
+    heart.style.fontSize=(14+Math.random()*26)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),12000);
+},350);
+
+// Tap to Love Button
+const music=document.getElementById("bgMusic");
+const loveBtn=document.getElementById("loveBtn");
+
+// Restore music time if any
+window.addEventListener("load",()=>{
+    const t=localStorage.getItem("musicTime");
+    const p=localStorage.getItem("musicPlaying");
+    if(t) music.currentTime=t;
+    if(p==="true"){
+        music.play().catch(()=>{});
+        loveBtn.style.display="none";
+    }
+});
+
+// Button click
+loveBtn.addEventListener("click",()=>{
+    music.play();
+    localStorage.setItem("musicPlaying","true");
+    loveBtn.style.display="none";
+});
+
+// Save music time every 0.5s
+setInterval(()=>{
+    if(!music.paused) localStorage.setItem("musicTime",music.currentTime);
+},500);
+</script>
+
+</body>
+</html>

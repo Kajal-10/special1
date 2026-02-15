@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever Us 💞</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{
+background:linear-gradient(135deg,#ffd1dc,#ff9a9e,#fbc2eb,#a18cd1);
+background-size:400% 400%;
+animation:bg 15s ease infinite;
+font-family:'Segoe UI';
+overflow:hidden;
+}
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* floating hearts */
+.heart{
+position:fixed;
+top:-10px;
+font-size:22px;
+animation:fall linear infinite;
+opacity:.8;
+}
+@keyframes fall{
+to{transform:translateY(110vh) rotate(360deg);}
+}
+
+.card{
+backdrop-filter:blur(18px);
+background:rgba(255,255,255,.25);
+box-shadow:0 0 50px rgba(255,0,100,.4);
+}
+</style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen text-center">
+
+<script>
+for(let i=0;i<25;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerText="💖";
+h.style.left=Math.random()*100+"%";
+h.style.animationDuration=(5+Math.random()*5)+"s";
+document.body.appendChild(h);
+}
+</script>
+
+<div class="card p-10 rounded-3xl">
+<h1 class="text-3xl md:text-4xl font-bold text-pink-700 mb-6">
+We've been together for 💘
+</h1>
+
+<div id="time" class="text-2xl md:text-3xl font-bold text-red-600 space-y-2"></div>
+
+<p class="mt-6 text-lg text-pink-800 font-semibold">
+Since 15 February 2025 — we are yours & you are mine ❤️
+</p>
+
+<button onclick="window.location.href='letter.html'"
+class="mt-8 px-8 py-3 bg-pink-600 text-white rounded-full shadow-xl hover:scale-110 transition">
+Next →
+</button>
+</div>
+
+<script>
+const startDate=new Date("2025-02-15T00:00:00");
+
+function update(){
+const now=new Date();
+let diff=now-startDate;
+
+let sec=Math.floor(diff/1000);
+let min=Math.floor(sec/60);
+let hr=Math.floor(min/60);
+let day=Math.floor(hr/24);
+
+let years=Math.floor(day/365);
+day%=365;
+let months=Math.floor(day/30);
+day%=30;
+hr%=24;
+min%=60;
+sec%=60;
+
+document.getElementById("time").innerHTML=
+`${years} Y / ${months} M / ${day} D <br>
+${hr} H : ${min} M : ${sec} S`;
+}
+
+setInterval(update,1000);
+update();
+</script>
+
+</body>
+</html>
